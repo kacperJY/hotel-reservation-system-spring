@@ -19,9 +19,14 @@ import java.util.stream.Collectors;
 public class GlobalExceptionHandler {
 
 
-    @ExceptionHandler({RecordNotExistsDbException.class, NoElementsException.class, RoomAlreadyReservedException.class, IllegalArgumentException.class, IllegalStateException.class})
+    @ExceptionHandler({RecordNotExistsDbException.class, RoomAlreadyReservedException.class, IllegalArgumentException.class, IllegalStateException.class})
     public ResponseEntity<String> handleRecordNotExistsInDb(Throwable throwable) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(throwable.getMessage());
+    }
+
+    @ExceptionHandler(NoElementsException.class)
+    public ResponseEntity<String> handleNoElementException(NoElementsException noElementsException){
+        return ResponseEntity.status(HttpStatus.OK).body(noElementsException.getMessage());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

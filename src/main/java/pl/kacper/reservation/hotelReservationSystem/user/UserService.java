@@ -37,7 +37,7 @@ public class UserService {
         ));
         UserDetails userDetails = userDetailsService.loadUserByUsername(userRequestDto.email());
         String token = jwtService.generateToken(userDetails);
-        return new UserLoginResponseDto(token);
+        return new UserLoginResponseDto( token,"Bearer");
     }
 
     public UserResponseDto register(UserRequestDto userRequestDto){
